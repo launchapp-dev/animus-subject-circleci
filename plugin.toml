@@ -1,0 +1,71 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-circleci"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "CircleCI pipelines subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-circleci"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "circleci.pipeline/list",
+  "circleci.pipeline/get",
+  "circleci.pipeline/schema",
+  "circleci.pipeline/create",
+  "circleci.pipeline/update",
+  "circleci.pipeline/status",
+  "health/check",
+]
+subject_kinds = ["circleci.pipeline"]
+
+[[env]]
+key = "CIRCLECI_TOKEN"
+description = "CircleCI API token."
+required = true
+sensitive = true
+
+[[env]]
+key = "CIRCLECI_PROJECT_SLUG"
+description = "CircleCI project slug such as gh/org/repo, github/org/repo, bb/org/repo, or circleci/org-id/project-id."
+required = true
+
+[[env]]
+key = "CIRCLECI_BASE_URL"
+description = "Optional CircleCI API v2 base URL. Defaults to https://circleci.com/api/v2."
+required = false
+
+[[env]]
+key = "CIRCLECI_APP_URL"
+description = "Optional CircleCI app base URL used for generated pipeline URLs."
+required = false
+
+[[env]]
+key = "CIRCLECI_BRANCH"
+description = "Optional branch filter for list calls and default branch for create calls."
+required = false
+
+[[env]]
+key = "CIRCLECI_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "CIRCLECI_USE_PIPELINE_RUN"
+description = "Set true to use the recommended /pipeline/run trigger endpoint instead of the legacy /pipeline endpoint."
+required = false
+
+[[env]]
+key = "CIRCLECI_PIPELINE_DEFINITION_ID"
+description = "Optional pipeline definition id used with the /pipeline/run trigger endpoint."
+required = false
